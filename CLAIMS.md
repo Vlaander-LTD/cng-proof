@@ -41,6 +41,6 @@ Measurement conditions: 2026-10-11; AMD EPYC 7763, GitHub Codespace (shared Azur
 - **Developer's review**: docs/FORENSIC-REVIEW.md records the developer's own review and 17 findings it fixed before delivery; Vlaander has not verified who carried it out (*Stated, not measured*)
 - **Internal review**: Vlaander quality gate, 7 October 2026: 1 critical and 5 high findings verified, all fixed in the delivered source (commit b39bd88) with regression tests that fail on the earlier code; of the 6 verified medium findings, 4 are fixed, 1 partly (audit chain keys) and 1 is open (signed approvals); 4 of the 5 low findings are fixed. The review is by Vlaander, not an external firm. (*Measured by Vlaander*: review by Vlaander, not an external audit)
 - **Decision records**: Architecture decision records in docs/adr, one per design decision listed in the README (*Stated, not measured*)
-- **Licence**: Proprietary; licensed under the Licence Agreement, and Vlaander keeps ownership. An exclusive full-IP buyout is also offered (see [`README.md`](README.md)).
+- **Licence**: Proprietary; licensed under the Licence Agreement, and Vlaander keeps ownership.
 
 Releases are not yet cryptographically signed, and no release manifests or external audit summaries are published. Check the source tarball you receive against its SHA-256 in Schedule 1 of your agreement, which you see before you sign.

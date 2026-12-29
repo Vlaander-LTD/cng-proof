@@ -6,7 +6,20 @@ A C++23 clearing-and-settlement engine for a cNGN regional settlement hub: doubl
 
 **Engine ID / SKU:** `VLA-GEN-CNG-V1.0` · **Stack:** C++23
 **Status:** Available
-**Non-exclusive licence and price:** $3,500, https://www.vlaander.com/products/cng/ · AI agents: MCP server https://api.vlaander.com/mcp
+**Licence and price:** **3,500 USDC**, paid once. **[License the full CNG engine — 3,500 USDC →](https://www.vlaander.com/products/cng/)**
+
+One-time payment in USDC on Polygon PoS. Perpetual, non-exclusive source-code licence for one company: source archive, tests and audit artefacts. Vlaander keeps ownership. No updates, support or hosted service. The invoice adds 1–99 cents to make its amount unique.
+
+**Built for:** Institutions, consortia and clearing houses with an engineering team able to harden a settlement reference implementation.
+
+| At a glance | Details |
+|---|---|
+| Design | Single-writer, integer double-entry ledger; multilateral netting; default management. |
+| Performance | 80,000 messages/s through the full hub; 2,480,000 clearing transfers/s on one core (in memory). |
+| Status | Pre-production. Not for moving real money. Settlement approvals are not yet cryptographically signed. |
+
+Read the [measured claims](CLAIMS.md), [open findings](OPEN-FINDINGS.md) and [Licence Agreement](https://www.vlaander.com/checkout/licence/) before buying. The engine cannot be run before purchase. Prefer to buy through an agent? Use MCP `https://api.vlaander.com/mcp` or the [A2A agent card](https://www.vlaander.com/.well-known/agent-card.json).
+
 **Source archive SHA-256 (what a buyer receives):** `9c38e1e6c3670b1ef13be5c1db9473dfcb48c7ae56cba6bf98494f55da247012`
 
 ## What this engine is
@@ -18,6 +31,16 @@ CNG is a C++23 settlement core for a hub where member institutions clear cNGN ob
 At its centre is a single-writer, event-sourced double-entry ledger. It uses integer money and checked arithmetic, and checks conservation of value and non-negative balances on every command. Around it sit an authenticated ingress and compliance gate, a write-ahead log with replay recovery, a multilateral netting engine, a settlement-cycle orchestrator, connector code for an EVM chain and for NIBSS, and a default-management module (loss waterfall, settlement unwind and a Cover-N adequacy test).
 
 A component-by-component overview is in [`ARCHITECTURE.md`](ARCHITECTURE.md).
+
+## What your team must add before live use
+
+- Cryptographically signed settlement approvals. Today the approval step counts signer ids.
+- TLS or WireGuard in front of ingress, and provisioning of per-member ingress keys.
+- A production HTTP/TLS transport and a transaction signer. Only interfaces and test mocks ship.
+- Network replication and failover, if required. The included replica is an in-process follower.
+- Published audit checkpoints, bounded memory with snapshots, and an external security audit.
+
+If your team needs a ledger in production now, or needs replication and failover, see where Vlaander recommends [TigerBeetle instead](https://www.vlaander.com/compare/cng-vs-tigerbeetle/). Full list: [OPEN-FINDINGS.md](OPEN-FINDINGS.md).
 
 ## What is public here, and what is not
 
@@ -54,9 +77,8 @@ After purchase, check the archive you receive. The benchmark tools named on the 
 the source, so you can rerun the measurements on your own hardware.
 
 ```bash
-sha256sum CNG.tar.gz   # or the file name of the archive you received
-# must equal 9c38e1e6c3670b1ef13be5c1db9473dfcb48c7ae56cba6bf98494f55da247012
-# and source_sha256 for CNG in https://www.vlaander.com/catalog.json and in Schedule 1
+# Replace CNG.tar.gz with the file name of the archive you downloaded.
+echo "9c38e1e6c3670b1ef13be5c1db9473dfcb48c7ae56cba6bf98494f55da247012  CNG.tar.gz" | sha256sum -c -
 ```
 
 The benchmark runs of 11 October 2026 were made on the archive with SHA-256
@@ -79,23 +101,6 @@ Measured 2026-10-11 by Vlaander on an AMD EPYC 7763, GitHub Codespace (shared Az
 **No speed comparison with TigerBeetle is claimed.** Vlaander publishes a feature comparison only:
 https://www.vlaander.com/compare/cng-vs-tigerbeetle/. Details and caveats: [`BENCHMARKS.md`](BENCHMARKS.md).
 
-## Licensing and buyout options
-
-| Option | Price | Where |
-|---|---|---|
-| Non-exclusive licence, source only, perpetual, one company (Vlaander keeps ownership) | $3,500 | https://www.vlaander.com/products/cng/ · MCP https://api.vlaander.com/mcp |
-| Full-IP exclusive buyout of CNG | $6,000 | marketplaces below |
-| 3-Engine Fintech Bundle: full-IP buyout of CNG + MOB + SOV (three separate codebases, not pre-integrated) | $14,000 | ask Vlaander at https://www.vlaander.com or sales@vlaander.com |
-
-CNG full-IP buyout listings ($6,000):
-
-- Startupzel: https://startupzel.com/startups-for-sale/cng-cngn-stablecoin-clearing-settlement-engine-c-23
-- StartExus: https://www.startexus.com/listings/cng-cngn-stablecoin-clearing-settlement-engine-c23
-- MySaaSForSale: https://mysaasforsale.com/saas/cng-cngn-stablecoin-clearing-settlement-engine-cplusplus23
-- Digimarket: https://digimarket.info/listings/da6d3962-f362-46d4-a492-3fe785cfc499
-
-Prices and terms on the product page, the marketplace listings and the signed agreement govern; this repository is informational.
-
 ## Claims and findings
 
 - [`CLAIMS.md`](CLAIMS.md): every published figure, labelled "Measured by Vlaander" or "Stated, not measured".
@@ -105,6 +110,18 @@ Prices and terms on the product page, the marketplace listings and the signed ag
 ## Security
 
 See [`SECURITY.md`](SECURITY.md). Do not report vulnerabilities in public issues.
+
+## License the full CNG engine
+
+**[CNG: review the engine and license the source — 3,500 USDC →](https://www.vlaander.com/products/cng/)**
+
+1. Read the scope and open findings on the [CNG product page](https://www.vlaander.com/products/cng/).
+2. Sign in, give the buying company's details and accept the Licence Agreement. An authorised agent can instead order through `https://api.vlaander.com/mcp`.
+3. Pay the exact amount on the invoice in USDC on Polygon PoS, then verify the delivered archive against its SHA-256.
+
+Separate engines for adjacent problems (not pre-integrated): [MOB — stablecoin payments router](https://www.vlaander.com/products/mob/) · [SOV — payment-data residency](https://www.vlaander.com/products/sov/) · [HSM — FROST threshold signing](https://www.vlaander.com/products/hsm/).
+
+Questions before buying: [sales@vlaander.com](mailto:sales@vlaander.com).
 
 ---
 
